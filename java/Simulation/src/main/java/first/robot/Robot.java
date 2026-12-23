@@ -179,7 +179,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         /*
          * Set the orientation of the simulated devices relative to the robot chassis.
          * WPILib expects +V to be forward. Specify orientations to match that behavior.
@@ -260,7 +260,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
     }
 
     @Override
@@ -268,7 +268,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
     }
 
     @Override
@@ -277,7 +277,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {
+    public void disabledStart() {
     }
 
     @Override
@@ -285,7 +285,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void utilityInit() {
+    public void utilityStart() {
     }
 
     @Override

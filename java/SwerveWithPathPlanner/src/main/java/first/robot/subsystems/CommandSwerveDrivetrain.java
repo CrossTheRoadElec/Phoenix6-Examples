@@ -11,7 +11,6 @@ import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
-import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
@@ -47,10 +46,6 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     /** Alerts for all the devices on the drivetrain */
     private final AlertableCollection deviceAlerts = new AlertableCollection("Swerve");
 
-    /** Blue alliance sees forward as 0 degrees (toward red alliance wall) */
-    private static final Rotation2d BLUE_ALLIANCE_FORWARD_DIRECTION = Rotation2d.ZERO;
-    /** Red alliance sees forward as 180 degrees (toward blue alliance wall) */
-    private static final Rotation2d RED_ALLIANCE_FORWARD_DIRECTION = Rotation2d.k180deg;
     /** Keep track if we've ever applied the operator forward direction */
     private boolean hasAppliedForwardDirection = false;
 
@@ -72,7 +67,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             state -> SignalLogger.writeString("SysIdTranslation_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
-            output -> setControl(translationCharacterization.withVolts(output)),
+            output -> setControl(translationCharacterization.withVoltage(output)),
             null,
             this
         )
@@ -88,7 +83,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             state -> SignalLogger.writeString("SysIdSteer_State", state.toString())
         ),
         new SysIdRoutine.Mechanism(
-            volts -> setControl(steerCharacterization.withVolts(volts)),
+            volts -> setControl(steerCharacterization.withVoltage(volts)),
             null,
             this
         )
@@ -121,8 +116,19 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         )
     );
 
-    /** The SysId routine to test */
-    private SysIdRoutine sysIdRoutineToApply = sysIdRoutineTranslation;
+    /** Supported types of SysId routines to run. */
+    public enum SysIdTarget {
+        /** SysId routine for characterizing translation. This is used to find PID gains for the drive motors. */
+        Translation,
+        /** SysId routine for characterizing steer. This is used to find PID gains for the steer motors. */
+        Steer,
+        /**
+         * SysId routine for characterizing rotation.
+         * This is used to find PID gains for the FieldCentricFacingAngle HeadingController.
+         * See the documentation of SwerveRequest.SysIdSwerveRotation for info on importing the log to SysId.
+         */
+        Rotation,
+    }
 
     /**
      * Constructs a CTRE SwerveDrivetrain using the specified constants.
@@ -135,10 +141,12 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
      * @param modules               Constants for each specific module
      */
     public CommandSwerveDrivetrain(
-        SwerveDrivetrainConstants drivetrainConstants,
+        SwerveDrivetrainConstants<?> drivetrainConstants,
         SwerveModuleConstants<?, ?, ?>... modules
     ) {
         super(drivetrainConstants, modules);
+        register();
+
         registerAlerts();
         if (Utils.isSimulation()) {
             startSimThread();
@@ -160,11 +168,13 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
      * @param modules                 Constants for each specific module
      */
     public CommandSwerveDrivetrain(
-        SwerveDrivetrainConstants drivetrainConstants,
+        SwerveDrivetrainConstants<?> drivetrainConstants,
         double odometryUpdateFrequency,
         SwerveModuleConstants<?, ?, ?>... modules
     ) {
         super(drivetrainConstants, odometryUpdateFrequency, modules);
+        register();
+
         registerAlerts();
         if (Utils.isSimulation()) {
             startSimThread();
@@ -192,13 +202,15 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
      * @param modules                   Constants for each specific module
      */
     public CommandSwerveDrivetrain(
-        SwerveDrivetrainConstants drivetrainConstants,
+        SwerveDrivetrainConstants<?> drivetrainConstants,
         double odometryUpdateFrequency,
         Matrix<N3, N1> odometryStandardDeviation,
         Matrix<N3, N1> visionStandardDeviation,
         SwerveModuleConstants<?, ?, ?>... modules
     ) {
         super(drivetrainConstants, odometryUpdateFrequency, odometryStandardDeviation, visionStandardDeviation, modules);
+        register();
+
         registerAlerts();
         if (Utils.isSimulation()) {
             startSimThread();
@@ -223,7 +235,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 .withAlertable(module.getSteerMotor())
                 .withAlertable(module.getEncoder());
         }
-        deviceAlerts.withAlertable(getPigeon2());
+        deviceAlerts.withAlertable(getPigeon());
     }
 
     private void configureAutoBuilder() {
@@ -247,7 +259,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 ),
                 config,
                 // Assume the path needs to be flipped for Red vs Blue, this is normally the case
-                () -> MatchState.getAlliance().orElse(Alliance.BLUE) == Alliance.RED,
+                () -> MatchState.getAlliance().orElse(Alliance.RED) == Alliance.BLUE,
                 this // Subsystem for requirements
             );
         } catch (Exception ex) {
@@ -266,25 +278,33 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     }
 
     /**
-     * Runs the SysId Quasistatic test in the given direction for the routine
-     * specified by {@link #sysIdRoutineToApply}.
+     * Runs the SysId Quasistatic test in the given direction for the target routine.
      *
+     * @param target Target SysIdRoutine to run
      * @param direction Direction of the SysId Quasistatic test
      * @return Command to run
      */
-    public Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
-        return sysIdRoutineToApply.quasistatic(direction);
+    public Command sysIdQuasistatic(SysIdTarget target, SysIdRoutine.Direction direction) {
+        return switch (target) {
+            case Translation -> sysIdRoutineTranslation.quasistatic(direction);
+            case Steer -> sysIdRoutineSteer.quasistatic(direction);
+            case Rotation -> sysIdRoutineRotation.quasistatic(direction);
+        };
     }
 
     /**
-     * Runs the SysId Dynamic test in the given direction for the routine
-     * specified by {@link #sysIdRoutineToApply}.
+     * Runs the SysId Dynamic test in the given direction for the target routine.
      *
+     * @param target Target SysIdRoutine to run
      * @param direction Direction of the SysId Dynamic test
      * @return Command to run
      */
-    public Command sysIdDynamic(SysIdRoutine.Direction direction) {
-        return sysIdRoutineToApply.dynamic(direction);
+    public Command sysIdDynamic(SysIdTarget target, SysIdRoutine.Direction direction) {
+        return switch (target) {
+            case Translation -> sysIdRoutineTranslation.dynamic(direction);
+            case Steer -> sysIdRoutineSteer.dynamic(direction);
+            case Rotation -> sysIdRoutineRotation.dynamic(direction);
+        };
     }
 
     @Override
@@ -299,12 +319,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
          * See the documentation of setOperatorForwardDirection for more details.
          */
         if (!hasAppliedForwardDirection || RobotState.isDisabled()) {
-            MatchState.getAlliance().ifPresent(allianceColor -> {
-                setOperatorForwardDirection(
-                    allianceColor == Alliance.RED
-                        ? RED_ALLIANCE_FORWARD_DIRECTION
-                        : BLUE_ALLIANCE_FORWARD_DIRECTION
-                );
+            MatchState.getAlliance().ifPresent(alliance -> {
+                setOperatorForwardDirection(alliance);
                 hasAppliedForwardDirection = true;
             });
         }

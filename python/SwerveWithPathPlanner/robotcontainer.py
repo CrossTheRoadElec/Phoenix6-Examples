@@ -1,9 +1,3 @@
-#
-# Copyright (c) FIRST and other WPILib contributors.
-# Open Source Software; you can modify and/or share it under the terms of
-# the WPILib BSD license file in the root directory of this project.
-#
-
 import commands2
 import tunables
 from commands2.button import CommandXboxController, Trigger
@@ -15,6 +9,7 @@ from wpimath import Rotation2d
 from wpimath.units import rotations_to_radians
 
 from generated.tuner_constants import TunerConstants
+from subsystems.command_swerve_drivetrain import CommandSwerveDrivetrain
 from swerve_telemetry import SwerveTelemetry
 
 
@@ -55,6 +50,9 @@ class RobotContainer:
         self._joystick = CommandXboxController(0)
 
         self.drivetrain = TunerConstants.create_drivetrain()
+        self.drivetrain.register_telemetry(
+            lambda state: self._logger.telemeterize(state)
+        )
 
         # Path follower
         self._auto_chooser = AutoBuilder.buildAutoChooser("Tests")
@@ -96,11 +94,15 @@ class RobotContainer:
             self.drivetrain.apply_request(lambda: idle).ignoring_disable(True)
         )
 
-        self._joystick.a().while_true(self.drivetrain.apply_request(lambda: self._brake))
+        self._joystick.a().while_true(
+            self.drivetrain.apply_request(lambda: self._brake)
+        )
         self._joystick.b().while_true(
             self.drivetrain.apply_request(
                 lambda: self._point.with_module_direction(
-                    Rotation2d(-self._joystick.get_left_y(), -self._joystick.get_left_x())
+                    Rotation2d(
+                        -self._joystick.get_left_y(), -self._joystick.get_left_x()
+                    )
                 )
             )
         )
@@ -118,26 +120,31 @@ class RobotContainer:
 
         # Run SysId routines when holding back (view)/start (menu) and X/Y.
         # Note that each routine should be run exactly once in a single log.
+        sys_id_target = CommandSwerveDrivetrain.SysIdTarget.TRANSLATION
         (self._joystick.view() & self._joystick.y()).while_true(
-            self.drivetrain.sys_id_dynamic(SysIdRoutine.Direction.FORWARD)
+            self.drivetrain.sys_id_dynamic(
+                sys_id_target, SysIdRoutine.Direction.FORWARD
+            )
         )
         (self._joystick.view() & self._joystick.x()).while_true(
-            self.drivetrain.sys_id_dynamic(SysIdRoutine.Direction.REVERSE)
+            self.drivetrain.sys_id_dynamic(
+                sys_id_target, SysIdRoutine.Direction.REVERSE
+            )
         )
         (self._joystick.menu() & self._joystick.y()).while_true(
-            self.drivetrain.sys_id_quasistatic(SysIdRoutine.Direction.FORWARD)
+            self.drivetrain.sys_id_quasistatic(
+                sys_id_target, SysIdRoutine.Direction.FORWARD
+            )
         )
         (self._joystick.menu() & self._joystick.x()).while_true(
-            self.drivetrain.sys_id_quasistatic(SysIdRoutine.Direction.REVERSE)
+            self.drivetrain.sys_id_quasistatic(
+                sys_id_target, SysIdRoutine.Direction.REVERSE
+            )
         )
 
         # reset the field-centric heading on left bumper press
         self._joystick.left_bumper().on_true(
             self.drivetrain.run_once(self.drivetrain.seed_field_centric)
-        )
-
-        self.drivetrain.register_telemetry(
-            lambda state: self._logger.telemeterize(state)
         )
 
     def get_autonomous_command(self) -> commands2.Command:

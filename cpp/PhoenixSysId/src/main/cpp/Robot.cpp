@@ -12,13 +12,13 @@ void Robot::RobotPeriodic() {
   wpi::cmd::CommandScheduler::GetInstance().Run();
 }
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 
 void Robot::DisabledPeriodic() {}
 
-void Robot::DisabledExit() {}
+void Robot::DisabledEnd() {}
 
-void Robot::AutonomousInit() {
+void Robot::AutonomousStart() {
   m_autonomousCommand = m_container.GetAutonomousCommand();
 
   if (m_autonomousCommand) {
@@ -28,9 +28,9 @@ void Robot::AutonomousInit() {
 
 void Robot::AutonomousPeriodic() {}
 
-void Robot::AutonomousExit() {}
+void Robot::AutonomousEnd() {}
 
-void Robot::TeleopInit() {
+void Robot::TeleopStart() {
   if (m_autonomousCommand) {
     wpi::cmd::CommandScheduler::GetInstance().Cancel(m_autonomousCommand.value());
   }
@@ -38,15 +38,15 @@ void Robot::TeleopInit() {
 
 void Robot::TeleopPeriodic() {}
 
-void Robot::TeleopExit() {}
+void Robot::TeleopEnd() {}
 
-void Robot::UtilityInit() {
+void Robot::UtilityStart() {
   wpi::cmd::CommandScheduler::GetInstance().CancelAll();
 }
 
 void Robot::UtilityPeriodic() {}
 
-void Robot::UtilityExit() {}
+void Robot::UtilityEnd() {}
 
 #ifndef RUNNING_WPILIB_TESTS
 int main() {

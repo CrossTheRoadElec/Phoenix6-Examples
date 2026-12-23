@@ -35,7 +35,7 @@ public class Robot extends TimedRobot {
   private final Mechanisms m_mechanisms = new Mechanisms();
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     PhysicsSim.getInstance().addTalonFX(m_fx, 0.001);
   }
 
@@ -92,13 +92,13 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousInit() {}
+  public void autonomousStart() {}
 
   @Override
   public void autonomousPeriodic() {}
 
   @Override
-  public void teleopInit() {}
+  public void teleopStart() {}
 
   @Override
   public void teleopPeriodic() {
@@ -111,13 +111,13 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledStart() {}
 
   @Override
   public void disabledPeriodic() {}
 
   @Override
-  public void utilityInit() {}
+  public void utilityStart() {}
 
   @Override
   public void utilityPeriodic() {}

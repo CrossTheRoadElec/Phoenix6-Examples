@@ -1,13 +1,9 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 package first.robot;
 
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.framework.TimedRobot;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 import com.ctre.phoenix6.HootAutoReplay;
 import com.ctre.phoenix6.HootReplay;
@@ -50,9 +46,9 @@ public class Robot extends TimedRobot {
         if (limelight != null) {
             final var driveState = container.drivetrain.getState();
             final double headingDeg = driveState.Pose.getRotation().getDegrees();
-            final double omegaRps = Units.radiansToRotations(driveState.Velocity.omega);
+            final double omegaRps = UnitConversions.radiansToRotations(driveState.Velocity.omega);
 
-            limelight.setRobotOrientation(headingDeg, Units.rotationsToDegrees(omegaRps), 0, 0, 0, 0, true);
+            limelight.setRobotOrientation(headingDeg, UnitConversions.rotationsToDegrees(omegaRps), 0, 0, 0, 0, true);
             final var llMeasurement = limelight.getPoseEstimate(PoseEstimateType.MT2_WPIBLUE);
             if (llMeasurement.isValid() && Math.abs(omegaRps) < 2.0) {
                 container.drivetrain.addVisionMeasurement(llMeasurement.pose, llMeasurement.timestampSeconds);
@@ -61,16 +57,16 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {}
+    public void disabledStart() {}
 
     @Override
     public void disabledPeriodic() {}
 
     @Override
-    public void disabledExit() {}
+    public void disabledEnd() {}
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         autonomousCommand = container.getAutonomousCommand();
 
         if (autonomousCommand != null) {
@@ -82,10 +78,10 @@ public class Robot extends TimedRobot {
     public void autonomousPeriodic() {}
 
     @Override
-    public void autonomousExit() {}
+    public void autonomousEnd() {}
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         if (autonomousCommand != null) {
             CommandScheduler.getInstance().cancel(autonomousCommand);
         }
@@ -95,10 +91,10 @@ public class Robot extends TimedRobot {
     public void teleopPeriodic() {}
 
     @Override
-    public void teleopExit() {}
+    public void teleopEnd() {}
 
     @Override
-    public void utilityInit() {
+    public void utilityStart() {
         CommandScheduler.getInstance().cancelAll();
     }
 
@@ -106,10 +102,10 @@ public class Robot extends TimedRobot {
     public void utilityPeriodic() {}
 
     @Override
-    public void utilityExit() {}
+    public void utilityEnd() {}
 
     @Override
-    public void simulationInit() {}
+    public void simulationStart() {}
 
     @Override
     public void simulationPeriodic() {}

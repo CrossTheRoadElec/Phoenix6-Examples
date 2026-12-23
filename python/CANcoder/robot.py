@@ -26,7 +26,7 @@ class MyRobot(wpilib.TimedRobot):
         self.controller = wpilib.XboxController(0)
 
         gearbox = DCMotor.kraken_x60_foc(1)
-        self.motor_sim = sim.DCMotorSim(Models.single_jointed_arm_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
+        self.motor_sim = sim.DCMotorSim(Models.angular_position_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
 
     def teleop_periodic(self):
         """Every 100ms, print the status of the StatusSignal"""

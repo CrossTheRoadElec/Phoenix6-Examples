@@ -58,7 +58,7 @@ def test_motion_magic(control: 'RobotTestController', robot: MyRobot):
 
         gear_ratio = 12.8
         gearbox = DCMotor.kraken_x60_foc(1)
-        motorsim = DCMotorSim(Models.single_jointed_arm_from_physical_constants(gearbox, 0.01, gear_ratio), gearbox)
+        motorsim = DCMotorSim(Models.angular_position_from_physical_constants(gearbox, 0.01, gear_ratio), gearbox)
 
         talonfx.sim_state.set_raw_rotor_position(radians_to_rotations(motorsim.get_angular_position()))
         talonfx.sim_state.set_supply_voltage(12)

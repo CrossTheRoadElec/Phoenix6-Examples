@@ -40,7 +40,7 @@ class TalonFXSimProfile extends SimProfile {
         this._canCoder = canCoder;
         this._gearRatio = gearRatio;
         var gearbox = DCMotor.getKrakenX60Foc(1);
-        this._motorSim = new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(gearbox, rotorInertia, gearRatio), gearbox);
+        this._motorSim = new DCMotorSim(Models.angularPositionFromPhysicalConstants(gearbox, rotorInertia, gearRatio), gearbox);
     }
 
     /**

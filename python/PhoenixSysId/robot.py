@@ -33,20 +33,20 @@ class MyRobot(commands2.TimedCommandRobot):
         SmartDashboard integrated updating."""
         pass
 
-    def disabled_init(self) -> None:
+    def disabled_start(self) -> None:
         """This function is called once each time the robot enters Disabled mode."""
         pass
 
     def disabled_periodic(self) -> None:
         pass
 
-    def autonomous_init(self) -> None:
+    def autonomous_start(self) -> None:
         self._autonomous_command = self._container.get_autonomous_command()
 
         if self._autonomous_command:
             commands2.CommandScheduler.get_instance().schedule(self._autonomous_command)
 
-    def teleop_init(self) -> None:
+    def teleop_start(self) -> None:
         # This makes sure that the autonomous stops running when
         # teleop starts running. If you want the autonomous to
         # continue until interrupted by another command, remove
@@ -58,7 +58,7 @@ class MyRobot(commands2.TimedCommandRobot):
         """This function is called periodically during operator control"""
         pass
 
-    def test_init(self) -> None:
+    def test_start(self) -> None:
         # Cancels all running commands at the start of test mode.
         commands2.CommandScheduler.get_instance().cancel_all()
 

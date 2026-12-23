@@ -10,7 +10,7 @@ using namespace ctre::phoenix6;
 Robot::Robot() {
   /* Configure CANcoder to zero the magnet appropriately */
   configs::CANcoderConfiguration cc_cfg{};
-  cc_cfg.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5_tr;
+  cc_cfg.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
   cc_cfg.MagnetSensor.SensorDirection = signals::SensorDirectionValue::CounterClockwise_Positive;
   cc_cfg.MagnetSensor.MagnetOffset = 0.4_tr;
   m_cc.GetConfigurator().Apply(cc_cfg);
@@ -66,23 +66,23 @@ void Robot::RobotPeriodic() {
   }
 }
 
-void Robot::AutonomousInit() {}
+void Robot::AutonomousStart() {}
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {}
+void Robot::TeleopStart() {}
 void Robot::TeleopPeriodic() {
   double output = m_joystick.GetLeftY();
   if (fabs(output) < 0.1) output = 0;
   m_fx.SetControl(m_dutyCycleControl.WithOutput(output));
 }
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 void Robot::DisabledPeriodic() {}
 
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 void Robot::UtilityPeriodic() {}
 
-void Robot::SimulationInit() {}
+void Robot::SimulationStart() {}
 void Robot::SimulationPeriodic() {}
 
 #ifndef RUNNING_WPILIB_TESTS

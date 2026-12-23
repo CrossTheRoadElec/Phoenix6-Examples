@@ -1,7 +1,3 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 #include "RobotContainer.hpp"
 
 #include "wpi/commands2/button/RobotModeTriggers.hpp"
@@ -11,6 +7,8 @@
 
 RobotContainer::RobotContainer()
 {
+    drivetrain.RegisterTelemetry([this](auto const &state) { logger.Telemeterize(state); });
+
     autoChooser = pathplanner::AutoBuilder::buildAutoChooser("Tests");
     wpi::tunables::Publish("Auto Mode", autoChooser);
 
@@ -56,15 +54,14 @@ void RobotContainer::ConfigureBindings()
 
     // Run SysId routines when holding back (view)/start (menu) and X/Y.
     // Note that each routine should be run exactly once in a single log.
-    (joystick.View() && joystick.Y()).WhileTrue(drivetrain.SysIdDynamic(wpi::cmd::sysid::Direction::FORWARD));
-    (joystick.View() && joystick.X()).WhileTrue(drivetrain.SysIdDynamic(wpi::cmd::sysid::Direction::REVERSE));
-    (joystick.Menu() && joystick.Y()).WhileTrue(drivetrain.SysIdQuasistatic(wpi::cmd::sysid::Direction::FORWARD));
-    (joystick.Menu() && joystick.X()).WhileTrue(drivetrain.SysIdQuasistatic(wpi::cmd::sysid::Direction::REVERSE));
+    auto const sysIdTarget = subsystems::CommandSwerveDrivetrain::SysIdTarget::Translation;
+    (joystick.View() && joystick.Y()).WhileTrue(drivetrain.SysIdDynamic(sysIdTarget, wpi::cmd::sysid::Direction::FORWARD));
+    (joystick.View() && joystick.X()).WhileTrue(drivetrain.SysIdDynamic(sysIdTarget, wpi::cmd::sysid::Direction::REVERSE));
+    (joystick.Menu() && joystick.Y()).WhileTrue(drivetrain.SysIdQuasistatic(sysIdTarget, wpi::cmd::sysid::Direction::FORWARD));
+    (joystick.Menu() && joystick.X()).WhileTrue(drivetrain.SysIdQuasistatic(sysIdTarget, wpi::cmd::sysid::Direction::REVERSE));
 
     // reset the field-centric heading on left bumper press
     joystick.LeftBumper().OnTrue(drivetrain.RunOnce([this] { drivetrain.SeedFieldCentric(); }));
-
-    drivetrain.RegisterTelemetry([this](auto const &state) { logger.Telemeterize(state); });
 }
 
 wpi::cmd::Command *RobotContainer::GetAutonomousCommand()

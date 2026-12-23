@@ -43,10 +43,10 @@ Robot::Robot() {
 }
 void Robot::RobotPeriodic() {}
 
-void Robot::AutonomousInit() {}
+void Robot::AutonomousStart() {}
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {}
+void Robot::TeleopStart() {}
 void Robot::TeleopPeriodic() {
   double joyValue = m_joystick.GetLeftY();
   if (fabs(joyValue) < 0.1) joyValue = 0;
@@ -65,13 +65,13 @@ void Robot::TeleopPeriodic() {
   }
 }
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 void Robot::DisabledPeriodic() {}
 
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 void Robot::UtilityPeriodic() {}
 
-void Robot::SimulationInit() {}
+void Robot::SimulationStart() {}
 void Robot::SimulationPeriodic() {}
 
 #ifndef RUNNING_WPILIB_TESTS

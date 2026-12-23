@@ -36,10 +36,10 @@ void Robot::RobotPeriodic() {
   }
 }
 
-void Robot::AutonomousInit() {}
+void Robot::AutonomousStart() {}
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {}
+void Robot::TeleopStart() {}
 void Robot::TeleopPeriodic() {
   /* Get forward and rotational throttle from joystick */
   /* invert the joystick X/Y because forward Y is negative and left X is negative */
@@ -55,7 +55,7 @@ void Robot::TeleopPeriodic() {
   }
 }
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 void Robot::DisabledPeriodic() {
   /* Zero out controls so we aren't just relying on the enable frame */
   leftOut.Output = 0;
@@ -64,10 +64,10 @@ void Robot::DisabledPeriodic() {
   rightLeader.SetControl(rightOut);
 }
 
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 void Robot::UtilityPeriodic() {}
 
-void Robot::SimulationInit() {}
+void Robot::SimulationStart() {}
 void Robot::SimulationPeriodic() {}
 
 #ifndef RUNNING_WPILIB_TESTS

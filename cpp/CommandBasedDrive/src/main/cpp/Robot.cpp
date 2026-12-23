@@ -25,7 +25,7 @@ void Robot::RobotPeriodic() {
  * can use it to reset any subsystem information you want to clear when the
  * robot is disabled.
  */
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 
 void Robot::DisabledPeriodic() {}
 
@@ -33,7 +33,7 @@ void Robot::DisabledPeriodic() {}
  * This autonomous runs the autonomous command selected by your {@link
  * RobotContainer} class.
  */
-void Robot::AutonomousInit() {
+void Robot::AutonomousStart() {
   m_autonomousCommand = m_container.GetAutonomousCommand();
 
   if (m_autonomousCommand) {
@@ -43,7 +43,7 @@ void Robot::AutonomousInit() {
 
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {
+void Robot::TeleopStart() {
   // This makes sure that the autonomous stops running when
   // teleop starts running. If you want the autonomous to
   // continue until interrupted by another command, remove
@@ -62,7 +62,7 @@ void Robot::TeleopPeriodic() {}
 /**
  * This function is called once each time the robot enters utility mode.
  */
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 
 /**
  * This function is called periodically during utility mode.
@@ -72,7 +72,7 @@ void Robot::UtilityPeriodic() {}
 /**
  * This function is called once when the robot is first started up.
  */
-void Robot::SimulationInit() {}
+void Robot::SimulationStart() {}
 
 /**
  * This function is called periodically whilst in simulation.

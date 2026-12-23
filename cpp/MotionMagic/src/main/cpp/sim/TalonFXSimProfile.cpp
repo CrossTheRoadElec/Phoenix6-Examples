@@ -5,8 +5,8 @@ using namespace ctre::phoenix6;
 
 TalonFXSimProfile::TalonFXSimProfile(hardware::TalonFX &talonFX, wpi::units::kilogram_square_meter_t rotorInertia) :
     _motorSim{
-        wpi::math::Models::SingleJointedArmFromPhysicalConstants(wpi::math::DCMotor::KrakenX60FOC(1), rotorInertia, 1),
-        wpi::math::DCMotor::KrakenX60FOC(1)
+        wpi::math::Models::AngularPositionFromPhysicalConstants(wpi::math::DCMotor::KrakenX60Foc(1), rotorInertia, 1),
+        wpi::math::DCMotor::KrakenX60Foc(1)
     },
     _talonFXSim{talonFX.GetSimState()}
 {}

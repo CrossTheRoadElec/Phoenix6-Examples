@@ -63,10 +63,10 @@ void Robot::RobotPeriodic() {
   }
 }
 
-void Robot::AutonomousInit() {}
+void Robot::AutonomousStart() {}
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {
+void Robot::TeleopStart() {
   /**
    * When we teleop init, set the position of the Pigeon2 and wait for the setter to take affect.
    */
@@ -76,13 +76,13 @@ void Robot::TeleopInit() {
 }
 void Robot::TeleopPeriodic() {}
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 void Robot::DisabledPeriodic() {}
 
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 void Robot::UtilityPeriodic() {}
 
-void Robot::SimulationInit() {}
+void Robot::SimulationStart() {}
 void Robot::SimulationPeriodic() {}
 
 #ifndef RUNNING_WPILIB_TESTS

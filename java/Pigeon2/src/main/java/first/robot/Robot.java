@@ -100,13 +100,13 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousInit() {}
+  public void autonomousStart() {}
 
   @Override
   public void autonomousPeriodic() {}
 
   @Override
-  public void teleopInit() {
+  public void teleopStart() {
     /**
      * When we teleop init, set the position of the Pigeon2 and wait for the setter to take affect.
      */
@@ -121,19 +121,19 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledStart() {}
 
   @Override
   public void disabledPeriodic() {}
 
   @Override
-  public void utilityInit() {}
+  public void utilityStart() {}
 
   @Override
   public void utilityPeriodic() {}
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     PhysicsSim.getInstance().addTalonFX(talonfx, pidgey, 0.001);
   }
 

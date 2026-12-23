@@ -60,13 +60,13 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousInit() {}
+    public void autonomousStart() {}
 
     @Override
     public void autonomousPeriodic() {}
 
     @Override
-    public void teleopInit() {}
+    public void teleopStart() {}
 
     @Override
     public void teleopPeriodic() {
@@ -78,19 +78,19 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {}
+    public void disabledStart() {}
 
     @Override
     public void disabledPeriodic() {}
 
     @Override
-    public void utilityInit() {}
+    public void utilityStart() {}
 
     @Override
     public void utilityPeriodic() {}
 
     @Override
-    public void simulationInit() {}
+    public void simulationStart() {}
 
     @Override
     public void simulationPeriodic() {
@@ -100,7 +100,7 @@ public class Robot extends TimedRobot {
 
         var ccSim = m_cc.getSimState();
         ccSim.setMagnetHealth(m_joystick.getYButton()
-            ? MagnetHealthValue.Magnet_Green
-            : MagnetHealthValue.Magnet_Red);
+            ? MagnetHealthValue.Green
+            : MagnetHealthValue.Red);
     }
 }

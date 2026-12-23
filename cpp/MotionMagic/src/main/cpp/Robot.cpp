@@ -9,7 +9,7 @@
 
 using namespace ctre::phoenix6;
 
-void Robot::SimulationInit() {
+void Robot::SimulationStart() {
   PhysicsSim::GetInstance().AddTalonFX(m_motor, 0.001_kg_sq_m);
 }
 void Robot::SimulationPeriodic() {
@@ -56,19 +56,19 @@ void Robot::RobotPeriodic() {
   }
 }
 
-void Robot::AutonomousInit() {}
+void Robot::AutonomousStart() {}
 void Robot::AutonomousPeriodic() {}
 
-void Robot::TeleopInit() {}
+void Robot::TeleopStart() {}
 void Robot::TeleopPeriodic() {
   double leftY = m_joystick.GetLeftY();
   m_motor.SetControl(m_mmReq.WithPosition(leftY * 10_tr).WithSlot(0));
 }
 
-void Robot::DisabledInit() {}
+void Robot::DisabledStart() {}
 void Robot::DisabledPeriodic() {}
 
-void Robot::UtilityInit() {}
+void Robot::UtilityStart() {}
 void Robot::UtilityPeriodic() {}
 
 #ifndef RUNNING_WPILIB_TESTS

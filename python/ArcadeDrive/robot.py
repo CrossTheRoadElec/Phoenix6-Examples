@@ -89,7 +89,7 @@ class MyRobot(wpilib.TimedRobot):
         self.front_left_motor.set_control(self.left_out.with_output(throttle - wheel))
         self.front_right_motor.set_control(self.right_out.with_output(throttle + wheel))
 
-    def simulation_init(self):
+    def simulation_start(self):
         # Set the orientation of the simulated devices relative to the robot chassis.
         # WPILib expects +V to be forward. Specify orientations to match that behavior.
 

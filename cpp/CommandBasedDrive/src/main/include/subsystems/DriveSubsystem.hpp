@@ -44,7 +44,7 @@ private:
     static constexpr wpi::units::inch_t kWheelRadiusInches = 3_in;
 
     wpi::sim::DifferentialDrivetrainSim m_driveSim{
-        wpi::math::DCMotor::KrakenX60FOC(2),
+        wpi::math::DCMotor::KrakenX60Foc(2),
         kGearRatio,
         2.1_kg_sq_m, // MOI of 2.1 kg m^2 (from CAD model)
         26.5_kg,     // Mass of robot is 26.5 kg

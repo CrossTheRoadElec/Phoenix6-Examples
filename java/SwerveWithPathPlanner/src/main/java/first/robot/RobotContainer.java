@@ -1,7 +1,3 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 package first.robot;
 
 import static org.wpilib.units.Units.*;
@@ -23,6 +19,7 @@ import com.pathplanner.lib.commands.FollowPathCommand;
 
 import first.robot.generated.TunerConstants;
 import first.robot.subsystems.CommandSwerveDrivetrain;
+import first.robot.subsystems.CommandSwerveDrivetrain.SysIdTarget;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -46,6 +43,8 @@ public class RobotContainer {
     private final Selectable<Command> autoChooser;
 
     public RobotContainer() {
+        drivetrain.registerTelemetry(logger::telemeterize);
+
         autoChooser = AutoBuilder.buildAutoChooser("Tests");
         Tunables.publish("Auto Mode", autoChooser);
 
@@ -88,15 +87,14 @@ public class RobotContainer {
 
         // Run SysId routines when holding back (view)/start (menu) and X/Y.
         // Note that each routine should be run exactly once in a single log.
-        joystick.view().and(joystick.y()).whileTrue(drivetrain.sysIdDynamic(Direction.FORWARD));
-        joystick.view().and(joystick.x()).whileTrue(drivetrain.sysIdDynamic(Direction.REVERSE));
-        joystick.menu().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.FORWARD));
-        joystick.menu().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.REVERSE));
+        final var sysIdTarget = SysIdTarget.Translation;
+        joystick.view().and(joystick.y()).whileTrue(drivetrain.sysIdDynamic(sysIdTarget, Direction.FORWARD));
+        joystick.view().and(joystick.x()).whileTrue(drivetrain.sysIdDynamic(sysIdTarget, Direction.REVERSE));
+        joystick.menu().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(sysIdTarget, Direction.FORWARD));
+        joystick.menu().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(sysIdTarget, Direction.REVERSE));
 
         // Reset the field-centric heading on left bumper press.
         joystick.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
-
-        drivetrain.registerTelemetry(logger::telemeterize);
     }
 
     public Command getAutonomousCommand() {

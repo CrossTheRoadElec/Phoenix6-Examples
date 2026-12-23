@@ -74,13 +74,13 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void autonomousInit() {}
+  public void autonomousStart() {}
 
   @Override
   public void autonomousPeriodic() {}
 
   @Override
-  public void teleopInit() {}
+  public void teleopStart() {}
 
   @Override
   public void teleopPeriodic() {
@@ -99,7 +99,7 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void disabledInit() {}
+  public void disabledStart() {}
 
   @Override
   public void disabledPeriodic() {
@@ -111,13 +111,13 @@ public class Robot extends TimedRobot {
   }
 
   @Override
-  public void utilityInit() {}
+  public void utilityStart() {}
 
   @Override
   public void utilityPeriodic() {}
 
   @Override
-  public void simulationInit() {}
+  public void simulationStart() {}
 
   @Override
   public void simulationPeriodic() {}

@@ -60,9 +60,9 @@ class MyRobot(wpilib.TimedRobot):
 
         # Create a DCMotorSim for physics sim
         gearbox = DCMotor.kraken_x60_foc(1)
-        self.motor_sim = sim.DCMotorSim(Models.single_jointed_arm_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
+        self.motor_sim = sim.DCMotorSim(Models.angular_position_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
 
-    def teleop_init(self):
+    def teleop_start(self):
         pass
 
     def teleop_periodic(self):

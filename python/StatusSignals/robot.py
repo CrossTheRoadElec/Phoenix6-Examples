@@ -35,13 +35,13 @@ class MyRobot(wpilib.TimedRobot):
 
         # Create a DCMotorSim for physics sim
         gearbox = DCMotor.kraken_x60_foc(1)
-        self.motor_sim = sim.DCMotorSim(Models.single_jointed_arm_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
+        self.motor_sim = sim.DCMotorSim(Models.angular_position_from_physical_constants(gearbox, 0.01, 1.0), gearbox)
 
     def robot_periodic(self) -> None:
         # Drive the motor so we have a changing position/velocity
         self.motor.set_control(self.request.with_output(self.joystick.get_left_y()))
 
-    def teleop_init(self) -> None:
+    def teleop_start(self) -> None:
         """Start signal logger for logging purposes"""
         SignalLogger.start()
 

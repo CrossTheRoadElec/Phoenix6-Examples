@@ -49,7 +49,7 @@ class Robot : public wpi::TimedRobot {
   static constexpr wpi::units::inch_t kWheelRadiusInches = 3_in;
 
   wpi::sim::DifferentialDrivetrainSim m_driveSim{
-    wpi::math::DCMotor::KrakenX60FOC(2),
+    wpi::math::DCMotor::KrakenX60Foc(2),
     kGearRatio,
     2.1_kg_sq_m, // MOI of 2.1 kg m^2 (from CAD model)
     26.5_kg,     // Mass of robot is 26.5 kg
@@ -75,18 +75,18 @@ class Robot : public wpi::TimedRobot {
   Robot();
   void RobotPeriodic() override;
 
-  void AutonomousInit() override;
+  void AutonomousStart() override;
   void AutonomousPeriodic() override;
 
-  void TeleopInit() override;
+  void TeleopStart() override;
   void TeleopPeriodic() override;
 
-  void DisabledInit() override;
+  void DisabledStart() override;
   void DisabledPeriodic() override;
 
-  void UtilityInit() override;
+  void UtilityStart() override;
   void UtilityPeriodic() override;
 
-  void SimulationInit() override;
+  void SimulationStart() override;
   void SimulationPeriodic() override;
 };

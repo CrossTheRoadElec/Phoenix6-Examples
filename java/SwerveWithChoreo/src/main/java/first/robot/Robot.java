@@ -1,7 +1,3 @@
-// Copyright (c) FIRST and other WPILib contributors.
-// Open Source Software; you can modify and/or share it under the terms of
-// the WPILib BSD license file in the root directory of this project.
-
 package first.robot;
 
 import org.wpilib.command2.Command;
@@ -35,16 +31,16 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {}
+    public void disabledStart() {}
 
     @Override
     public void disabledPeriodic() {}
 
     @Override
-    public void disabledExit() {}
+    public void disabledEnd() {}
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         autonomousCommand = container.getAutonomousCommand();
 
         if (autonomousCommand != null) {
@@ -56,10 +52,10 @@ public class Robot extends TimedRobot {
     public void autonomousPeriodic() {}
 
     @Override
-    public void autonomousExit() {}
+    public void autonomousEnd() {}
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         if (autonomousCommand != null) {
             CommandScheduler.getInstance().cancel(autonomousCommand);
         }
@@ -69,10 +65,10 @@ public class Robot extends TimedRobot {
     public void teleopPeriodic() {}
 
     @Override
-    public void teleopExit() {}
+    public void teleopEnd() {}
 
     @Override
-    public void utilityInit() {
+    public void utilityStart() {
         CommandScheduler.getInstance().cancelAll();
     }
 
@@ -80,10 +76,10 @@ public class Robot extends TimedRobot {
     public void utilityPeriodic() {}
 
     @Override
-    public void utilityExit() {}
+    public void utilityEnd() {}
 
     @Override
-    public void simulationInit() {}
+    public void simulationStart() {}
 
     @Override
     public void simulationPeriodic() {}
